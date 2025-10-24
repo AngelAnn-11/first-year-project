@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVITY 28</title>
+    <style>
+        html { 
+            background: url("bgforcss.jpg") no-repeat center fixed; 
+            background-size: cover; 
+            width: 100%; 
+            height: 100%; 
+        }
+
+        body {
+            margin: 0;
+            height: 100%;
+            width: 100%; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-sizing: border-box; 
+        }
+
+        #container {
+            border: 2px solid #0000FF;
+            background-color: white;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            color: rgb(35, 20, 121);
+            margin-left: 10px;
+            box-sizing: border-box; 
+        }
+
+        h2 {
+            color: rgb(11, 11, 12);
+            margin-bottom: 10px;
+            margin-top: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+            width: 100%;
+            border: 2px solid #4CAF50; 
+            background-color: lightblue;
+            padding: 20px; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            box-sizing: border-box; 
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: white;
+            border: white;
+            z-index: 10; 
+            width: 100%; 
+        }
+
+        .back-btn, .arrow-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none; 
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px;
+        }
+
+        .back-btn:hover, .arrow-btn:hover {
+            background-color: #45a049;
+        }
+
+        .arrow-btn {
+            font-size: 20px;
+        }
+
+        .left-arrow {
+            margin-right: 10px;
+        }
+
+        .right-arrow {
+            margin-left: 10px;
+        }
+
+        div {
+            width: 100%; 
+            border: 1px solid #f557cd; 
+            background-color: rgb(174, 129, 233);
+            padding: 20px;
+            margin: 10px 0; 
+            box-sizing: border-box; 
+        }
+
+        hr {
+            width: 100%; 
+            border: 0;
+            border-top: 2px solid #0000FF;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div class="button-container">
+            <a href="act27.html">
+                <button class="arrow-btn left-arrow">&lt;</button>
+            </a>
+            <a href="maincsspage.html">
+                <button class="back-btn">BACK TO CSS</button>
+            </a>
+            <a href="act29.html">
+                <button class="arrow-btn right-arrow">&gt;</button>
+            </a>
+        </div>
+
+        <h2>CSS ACTIVITY 28</h2>
+
+        <div>This element has a width of 100%.</div>
+        <hr>
+    </div>
+</body>
+</html>

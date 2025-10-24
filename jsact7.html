@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVITY 7</title>
+    <style>
+        html { 
+            background: url("bgforcss.jpg") no-repeat center fixed; 
+            background-size: cover; 
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Times New Roman';
+            color: white;
+        }
+
+        #form-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            position: relative;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: rgb(0, 0, 0);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .success {
+            color: green;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+        }
+
+        .button-container button {
+            padding: 10px 15px;
+            margin: 0 5px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .button-container button:hover {
+            background-color: #45a049;
+        }
+
+        .button-container button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="form-container">
+        <div class="button-container">
+            <a href="jsact6.html"><button>&lt;</button></a>
+            <a href="javascript.html"><button>BACK TO JAVASCRIPT</button></a>
+            <a href="jsact8.html"><button>&gt;</button></a>
+        </div>
+
+        <h2>JAVASCRIPT ACT 7</h2>
+        <h2>Login Form</h2>
+        <form id="loginForm" onsubmit="return validateForm()">
+            <input type="email" id="email" placeholder="Enter your email" required><br>
+            <input type="password" id="password" placeholder="Enter your password" required><br>
+            <input type="submit" value="Submit">
+        </form>
+        <div id="error-message" class="error"></div>
+        <div id="success-message" class="success"></div>
+    </div>
+
+    <script>
+        function validateForm() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const errorMessage = document.getElementById("error-message");
+            const successMessage = document.getElementById("success-message");
+            
+            errorMessage.innerHTML = "";
+            successMessage.innerHTML = "";
+
+            const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!emailPattern.test(email)) {
+                errorMessage.innerHTML = "Please enter a valid email address.";
+                return false;
+            }
+
+            if (password.length < 8) {
+                errorMessage.innerHTML = "Password must be at least 8 characters long.";
+                return false;
+            }
+
+            successMessage.innerHTML = "Form submitted successfully!";
+            return true;
+        }
+    </script>
+
+</body>
+</html>

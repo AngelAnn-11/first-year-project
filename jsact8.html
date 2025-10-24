@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVITY 8</title>
+    <style>
+        html { 
+            background: url("bgforcss.jpg") no-repeat center fixed; 
+            background-size: cover; 
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Times New Roman';
+            color: white;
+        }
+
+        #contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        h2 {
+            color: rgb(8, 8, 8);
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            margin-top: -10px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+        }
+
+        .button-container button {
+            padding: 10px 15px;
+            margin: 0 5px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .button-container button:hover {
+            background-color: #45a049;
+        }
+
+        .button-container button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contact-form">
+        <div class="button-container">
+            <a href="jsact7.html"><button>&lt;</button></a>
+            <a href="javascript.html"><button>BACK TO JAVASCRIPT</button></a>
+            <a href="jsact9.html"><button>&gt;</button></a>
+        </div>
+
+        <h2>JAVASCRIPT ACT 8</h2>
+        <h2>Contact Us</h2>
+        <form id="form" onsubmit="return validateForm()">
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+            <div id="name-error" class="error"></div>
+
+            <input type="email" id="email" name="email" placeholder="Your Email" required>
+            <div id="email-error" class="error"></div>
+
+            <textarea id="message" name="message" placeholder="Your Message" rows="4" required></textarea>
+            <div id="message-error" class="error"></div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            let isValid = true;
+            document.getElementById('name-error').textContent = '';
+            document.getElementById('email-error').textContent = '';
+            document.getElementById('message-error').textContent = '';
+
+            const name = document.getElementById('name').value;
+            if (name.trim() === "") {
+                document.getElementById('name-error').textContent = "Name is required.";
+                isValid = false;
+            }
+
+            const email = document.getElementById('email').value;
+            const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            if (email.trim() === "") {
+                document.getElementById('email-error').textContent = "Email is required.";
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                document.getElementById('email-error').textContent = "Please enter a valid email address.";
+                isValid = false;
+            }
+
+            const message = document.getElementById('message').value;
+            if (message.trim() === "") {
+                document.getElementById('message-error').textContent = "Message is required.";
+                isValid = false;
+            }
+
+            return isValid;
+        }
+    </script>
+
+</body>
+</html>

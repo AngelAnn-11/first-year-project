@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVITY 4</title>
+    <style>
+        html { 
+            background: url("bgforcss.jpg") no-repeat center fixed; 
+            background-size: cover; 
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Times New Roman';
+        }
+
+        #container {
+            border: 2px solid #0000FF;
+            background-color: white; 
+            padding: 20px;
+            width: 350px;
+            text-align: center;
+            position: relative;
+            color: rgb(24, 21, 22);
+            border-radius: 10px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: rgb(11, 11, 12);
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            text-align: right;
+            font-size: 20px;
+        }
+
+        button {
+            padding: 20px;
+            margin: 5px;
+            width: 50px;
+            font-size: 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+        }
+
+        #result {
+            font-size: 24px;
+            color: rgb(5, 5, 5);
+        }
+
+        .button-container {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .arrow-btn {
+            font-size: 18px;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 50px;
+        }
+
+        .arrow-btn:hover {
+            background-color: #45a049;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            width: 150px;
+        }
+
+        .back-btn:hover {
+            background-color: #45a049;
+        }
+
+        .back-btn:active {
+            transform: scale(0.95);
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div id="container">
+        <div class="button-container">
+            <a href="jsact3.html">
+                <button class="arrow-btn left-arrow">&lt;</button>
+            </a>
+            <a href="javascript.html">
+                <button class="back-btn">BACK TO JAVASCRIPT</button>
+            </a>
+            <a href="jsact5.html">
+                <button class="arrow-btn right-arrow">&gt;</button>
+            </a>
+        </div>
+
+        <h2>JAVASCRIPT ACT 4</h2>
+        <h2>Simple Calculator</h2>
+
+        <input type="text" id="result" disabled>
+
+        <div class="row">
+            <button onclick="appendNumber(1)">1</button>
+            <button onclick="appendNumber(2)">2</button>
+            <button onclick="appendNumber(3)">3</button>
+            <button onclick="appendOperator('+')">+</button>
+        </div>
+
+        <div class="row">
+            <button onclick="appendNumber(4)">4</button>
+            <button onclick="appendNumber(5)">5</button>
+            <button onclick="appendNumber(6)">6</button>
+            <button onclick="appendOperator('-')">-</button>
+        </div>
+
+        <div class="row">
+            <button onclick="appendNumber(7)">7</button>
+            <button onclick="appendNumber(8)">8</button>
+            <button onclick="appendNumber(9)">9</button>
+            <button onclick="appendOperator('*')">*</button>
+        </div>
+
+        <div class="row">
+            <button onclick="appendNumber(0)">0</button>
+            <button onclick="clearResult()">C</button>
+            <button onclick="calculateResult()">=</button>
+            <button onclick="appendOperator('/')">/</button>
+        </div>
+    </div>
+
+    <script>
+        let currentInput = '';
+        let operator = '';
+        let firstOperand = '';
+
+        function appendNumber(number) {
+            currentInput += number;
+            document.getElementById('result').value = currentInput;
+        }
+
+        function appendOperator(op) {
+            if (firstOperand === '') {
+                firstOperand = currentInput;
+                currentInput = '';
+                operator = op;
+            }
+        }
+
+        function calculateResult() {
+            if (firstOperand !== '' && currentInput !== '') {
+                const first = parseFloat(firstOperand);
+                const second = parseFloat(currentInput);
+                let result = 0;
+
+                switch (operator) {
+                    case '+':
+                        result = first + second;
+                        break;
+                    case '-':
+                        result = first - second;
+                        break;
+                    case '*':
+                        result = first * second;
+                        break;
+                    case '/':
+                        if (second === 0) {
+                            result = 'Error';
+                        } else {
+                            result = first / second;
+                        }
+                        break;
+                }
+
+                document.getElementById('result').value = result;
+                currentInput = result;
+                firstOperand = '';
+                operator = '';
+            }
+        }
+
+        function clearResult() {
+            currentInput = '';
+            firstOperand = '';
+            operator = '';
+            document.getElementById('result').value = '';
+        }
+    </script>
+
+</body>
+</html>

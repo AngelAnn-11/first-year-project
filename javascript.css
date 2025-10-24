@@ -1,0 +1,110 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Gill Sans MT';
+    line-height: 1.6;
+    background-image: url('jsbg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+}
+
+.menu {
+    font: 'Gill Sans MT';
+    background-color: #000000;
+    padding: 12px 0;
+}
+
+.menu nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+}
+
+.menu nav ul li {
+    margin: 0 20px;
+}
+
+.menu nav ul li a {
+    text-decoration: none;
+    font-family: 'Gill Sans MT';
+    color: rgb(247, 245, 245);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.menu nav ul li a:hover {
+    color: rgb(124, 46, 72);
+}
+
+.head {
+    padding: 5px;
+    margin-bottom: 5px;
+    text-align: center;
+    font-size: 25px;
+    letter-spacing: 5px;
+    font-family: 'Gill Sans MT';
+}
+
+.head h1 {
+    color: rgb(236, 228, 228);
+    text-shadow: 2px 2px 5px rgba(39, 36, 36, 0.8) 0 25px rgba(221, 218, 218, 0.4);
+}
+
+.links {
+    padding: 20px;
+    text-align: center;
+}
+
+.num {
+    font-size: 20px;
+    margin: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: inline-block;
+    text-align: center;
+    font-weight: bold;
+    padding: 25px;
+    border: 3px solid rgb(247, 244, 246);
+    border-radius: 2px;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.1);
+    color: rgb(2, 2, 2);
+    text-decoration: none;
+    transition: 0.3s ease all;
+    z-index: 1;
+    width: 200px;
+    background-color: rgb(245, 245, 245);
+}
+
+.num::before {
+    transition: 0.5s all ease;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    content: '';
+    background-color: rgb(12, 9, 15);
+    z-index: -1;
+}
+
+.num:hover, .num:focus {
+    color: white;
+}
+
+.num:hover::before, .num:focus::before {
+    transition: 0.5s all ease;
+    opacity: 1;
+}
+
+.num:active {
+    transform: scale(0.9);
+    transition: transform 0.3s ease all;
+}

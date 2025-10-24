@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVITY 42</title>
+    <style>
+        html { 
+            background: url("bgforcss.jpg") no-repeat center fixed; 
+            background-size: cover; 
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Times New Roman';
+        }
+
+        #container {
+            border: 2px solid #0000FF;
+            background-color: white; 
+            padding: 20px;
+            width: 60%; 
+            text-align: center;
+            color: rgb(35, 20, 121);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: rgb(11, 11, 12);
+        }
+
+        h2 {
+            color: black;
+        }
+
+        img {
+            opacity: 0.5;
+            width: 170px;
+            height: 100px;
+            margin: 10px;
+            transition: opacity 0.3s ease; 
+        }
+
+        img:hover {
+            opacity: 1.0;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .back-btn, .arrow-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none; 
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px;
+        }
+
+        .back-btn:hover, .arrow-btn:hover {
+            background-color: #45a049;
+        }
+
+        .arrow-btn {
+            font-size: 20px;
+        }
+
+        .left-arrow {
+            margin-right: 10px;
+        }
+
+        .right-arrow {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div class="button-container">
+            <a href="act41.html">
+                <button class="arrow-btn left-arrow">&lt;</button>
+            </a>
+            <a href="maincsspage.html">
+                <button class="back-btn">BACK TO CSS</button>
+            </a>
+            <a href="act43.html">
+                <button class="arrow-btn right-arrow">&gt;</button>
+            </a>
+        </div>
+
+
+        <h2>CSS ACTIVITY 42</h2>
+        <p>The opacity property is often used together with the :hover selector to change the opacity on mouse-over:</p>
+
+        <img src="au.jpg" alt="AU logo">
+        <img src="it.jpg" alt="IT logo">
+        <img src="auschool.jpg" alt="AU logo">
+
+        <p><b>Note:</b> In IE, a !DOCTYPE must be added for the :hover selector to work on other elements than the a element.</p>
+
+    </div>
+
+</body>
+</html>

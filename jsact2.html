@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVITY 2</title>
+    <style>
+        html { 
+            background: url("bgforcss.jpg") no-repeat center fixed; 
+            background-size: cover; 
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Times New Roman';
+        }
+
+        #container {
+            border: 2px solid #0000FF;
+            background-color: white; 
+            padding: 20px;
+            width: 60%; 
+            text-align: center;
+            position: relative;
+            color: rgb(199, 74, 216);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: rgb(11, 11, 12);
+        }
+
+        ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            width: 200px;
+            background-color: #f1f1f1;
+            border: 1px solid #555;
+            margin: 0 auto;
+        }
+
+        li {
+            text-align: center;
+            border-bottom: 1px solid #555;
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+
+        li a {
+            display: block;
+            color: #000;
+            padding: 8px 16px;
+            text-decoration: none;
+        }
+
+        li a.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        li a:hover:not(.active) {
+            background-color: #555;
+            color: white;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .back-btn, .arrow-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none; 
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px;
+        }
+
+        .back-btn:hover, .arrow-btn:hover {
+            background-color: #45a049;
+        }
+
+        .arrow-btn {
+            font-size: 20px;
+        }
+
+        .left-arrow {
+            margin-right: 10px;
+        }
+
+        .right-arrow {
+            margin-left: 10px;
+        }
+
+        .num {
+            font-size: 10px;
+            margin: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-block;
+            text-align: center;
+            font-weight: bold;
+            padding: 0.7em 2em;
+            border: 3px solid rgb(247, 244, 246);
+            border-radius: 2px;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.1);
+            color: rgb(2, 2, 2);
+            text-decoration: none;
+            transition: 0.3s ease all; 
+            z-index: 1;
+            width: 200px;
+            background-color: rgb(245, 245, 245); 
+        }
+
+        .num::before {
+            transition: 0.5s all ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0;
+            content: '';
+            background-color: rgb(199, 74, 216); 
+            z-index: -1; 
+        }
+
+        .num:hover, .num:focus {
+            color: white;
+        }
+
+        .num:hover::before, .num:focus::before {
+            transition: 0.5s all ease;
+            opacity: 1; 
+        }
+
+        .num:active {
+            transform: scale(0.9); 
+            transition: transform 0.3s ease all; 
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: rgb(199, 74, 216);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div class="button-container">
+            <a href="jsact1.html">
+                <button class="arrow-btn left-arrow">&lt;</button>
+            </a>
+            <a href="javascript.html">
+                <button class="back-btn">BACK TO JAVASCRIPT</button>
+            </a>
+            <a href="jsact3.html">
+                <button class="arrow-btn right-arrow">&gt;</button>
+            </a>
+        </div>
+
+        <h2>JAVASCRIPT ACT 2</h2>
+        <h2>Temperature Converter (Celsius to Fahrenheit)</h2>
+        <p>Enter the temperature in Celsius to convert it to Fahrenheit:</p>
+
+        <div class="links">
+            <label for="celsiusInput" class="num">Enter Celsius:</label>
+            <input type="number" id="celsiusInput" placeholder="Enter Celsius">
+            <button class="num" onclick="convertTemperature()">Convert</button>
+
+            <div id="result"></div>
+        </div>
+
+    </div>
+
+    <script>
+        function convertTemperature() {
+            const celsius = parseFloat(document.getElementById('celsiusInput').value);
+            
+            if (isNaN(celsius)) {
+                document.getElementById('result').innerHTML = "Please enter a valid number.";
+            } else {
+                const fahrenheit = (celsius * 9/5) + 32;
+                document.getElementById('result').innerHTML = `${celsius}°C is equal to ${fahrenheit.toFixed(2)}°F.`;
+            }
+        }
+    </script>
+
+</body>
+</html>

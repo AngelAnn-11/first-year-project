@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVITY 10</title>
+    <style>
+        html {
+            background: url("bgforcss.jpg") no-repeat center fixed;
+            background-size: cover;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Times New Roman';
+            color: white;
+        }
+
+        #container {
+            background-color: white;
+            padding: 40px;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            color: rgb(238, 116, 146);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h2 {
+            color: rgb(11, 11, 12);
+            margin-bottom: 20px;
+        }
+
+        .top-buttons {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .top-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .top-button:hover {
+            background-color: #45a049;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"], input[type="tel"] {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 2px solid #ddd;
+            font-size: 16px;
+        }
+
+        input[type="submit"] {
+            padding: 15px 0;
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: -10px;
+        }
+
+        .success {
+            color: green;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div class="top-buttons">
+            <a href="jsact9.html"><button class="top-button">&lt;</button></a>
+            <a href="javascript.html"><button class="top-button">BACK TO JAVASCRIPT</button></a>
+            <a href="jsact1.html"><button class="top-button">&gt;</button></a>
+        </div>
+
+        <h2>JAVASCRIPT ACT 10</h2>
+        <h2>User Registration</h2>
+        <form id="registrationForm">
+            <div>
+                <input type="text" id="username" name="username" placeholder="Enter Username" required>
+                <div class="error" id="usernameError"></div>
+            </div>
+
+            <div>
+                <input type="email" id="email" name="email" placeholder="Enter Email" required>
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <div>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required>
+                <div class="error" id="passwordError"></div>
+            </div>
+
+            <div>
+                <input type="tel" id="phone" name="phone" placeholder="Enter Phone Number" required>
+                <div class="error" id="phoneError"></div>
+            </div>
+
+            <input type="submit" value="Register">
+            <div class="success" id="successMessage"></div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            let valid = true;
+            let successMessage = document.getElementById('successMessage');
+            let username = document.getElementById('username').value;
+            let email = document.getElementById('email').value;
+            let password = document.getElementById('password').value;
+            let phone = document.getElementById('phone').value;
+
+            document.getElementById('usernameError').textContent = '';
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('passwordError').textContent = '';
+            document.getElementById('phoneError').textContent = '';
+            successMessage.textContent = '';
+
+            if (username.trim() === '') {
+                document.getElementById('usernameError').textContent = 'Username is required';
+                valid = false;
+            }
+
+            let emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            if (!email.match(emailPattern)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email';
+                valid = false;
+            }
+
+            if (password.trim() === '') {
+                document.getElementById('passwordError').textContent = 'Password is required';
+                valid = false;
+            } else if (password.length < 6) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 6 characters';
+                valid = false;
+            }
+
+            let phonePattern = /^[0-9]{10}$/;
+            if (!phone.match(phonePattern)) {
+                document.getElementById('phoneError').textContent = 'Please enter a valid phone number';
+                valid = false;
+            }
+
+            if (valid) {
+                successMessage.textContent = 'Registration successful!';
+                successMessage.style.color = 'green';
+            } else {
+                successMessage.textContent = '';
+            }
+        });
+    </script>
+
+</body>
+</html>

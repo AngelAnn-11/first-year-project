@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGISTRATION FORM</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+        }
+
+        .main {
+            text-align: center;
+        }
+
+        .back-link {
+            font-family: Arial;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 18px;
+            background-color: rgba(61, 110, 245, 0.6);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            background-color: rgba(255, 0, 0, 0.9);
+        }
+
+        table {
+            background-color: #ffffff;
+            border-collapse: collapse;
+            width: 60%;
+            margin: 20px auto;
+        }
+
+        td,
+        th {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 8px 16px;
+            margin: 10px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .reset-button {
+            background-color: red;
+            color: white;
+        }
+
+        .submit-button {
+            background-color: green;
+            color: white;
+        }
+
+        h1 {
+            font-family: 'Gill Sans MT';
+            color: #333;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        img {
+            width: 120px;
+            height: 120px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="html.html" class="back-link">BACK TO HTML</a>
+
+    <center>
+        <img src="aulogo.jpg" alt="Arellano University" />
+        <h1>ARELLANO UNIVERSITY</h1>
+        <table cellpadding="15" cellspacing="0">
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    <h2>SCHOOL ID REGISTRATION FORM</h2>
+                    <h2>YEAR 2025 - 2026</h2>
+                </td>
+            </tr>
+
+            <form>
+                <tr>
+                    <td><b>FIRST NAME</b></td>
+                    <td><input type="text" name="name" /></td>
+                </tr>
+                <tr>
+                    <td><b>LAST NAME</b></td>
+                    <td><input type="text" name="last_name" /></td>
+                </tr>
+                <tr>
+                    <td><b>GENDER</b></td>
+                    <td>
+                        <input type="radio" name="Gender" value="Female"> Female
+                        <input type="radio" name="Gender" value="Male"> Male
+                        <input type="radio" name="Gender" value="Others"> Others
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>COURSE</b></td>
+                    <td>
+                        <select name="course">
+                            <option value="COURSE" selected>Select here</option>
+                            <option value="BSTM">Bachelor of Science in Tourism Management</option>
+                            <option value="BSIT">Bachelor of Science in Information Technology</option>
+                            <option value="BSCS">Bachelor of Science in Computer Science</option>
+                            <option value="BSHM">Bachelor of Science in Hospitality Management</option>
+                            <option value="BS Criminology">Bachelor of Science in Criminology</option>
+                            <option value="BSA">Bachelor of Science in Business Administration</option>
+                            <option value="BSED">Bachelor of Science in Secondary Education</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>YEAR LEVEL</b></td>
+                    <td>
+                        <select name="year">
+                            <option value="year" selected>Select here</option>
+                            <option value="first">First year</option>
+                            <option value="second">Second year</option>
+                            <option value="third">Third year</option>
+                            <option value="fourth">Fourth year</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>EMAIL</b></td>
+                    <td><input type="text" name="email" /></td>
+                </tr>
+                <tr>
+                    <td><b>BIRTHDAY</b></td>
+                    <td><input type="date" name="birthdate" /></td>
+                </tr>
+                <tr>
+                    <td><b>ADDRESS</b></td>
+                    <td><textarea rows="5" cols="40" name="address">Enter address here...</textarea></td>
+                </tr>
+                <tr>
+                    <td><b>GUARDIAN</b></td>
+                    <td><input type="text" name="guardian" /></td>
+                </tr>
+                <tr>
+                    <td><b>CONTACT</b></td>
+                    <td><input type="text" name="contact" /></td>
+                </tr>
+                <tr>
+                    <td><b>UPLOAD 2X2 PICTURE</b></td>
+                    <td><input type="file" name="picture" accept="image/*" /></td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align: center;">
+                        <button type="reset" class="reset-button">RESET</button>
+                        <button type="submit" class="submit-button">SUBMIT</button>
+                    </td>
+                </tr>
+            </form>
+        </table>
+    </center>
+
+</body>
+
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTVITY 3</title>
+    <style>
+        html { 
+            background: url("bgforcss.jpg") no-repeat center fixed; 
+            background-size: cover; 
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Times New Roman';
+        }
+
+        #container {
+            border: 2px solid #0000FF;
+            background-color: white; 
+            padding: 20px;
+            width: 60%; 
+            text-align: center;
+            position: relative;
+            color: rgb(7, 7, 7);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: rgb(11, 11, 12);
+        }
+
+        .num {
+            font-size: 10px;
+            margin: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-block;
+            text-align: center;
+            font-weight: bold;
+            padding: 0.7em 2em;
+            border: 3px solid rgb(247, 244, 246);
+            border-radius: 2px;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.1);
+            color: rgb(2, 2, 2);
+            text-decoration: none;
+            transition: 0.3s ease all; 
+            z-index: 1;
+            width: 200px;
+            background-color: rgb(245, 245, 245); 
+        }
+
+        .num::before {
+            transition: 0.5s all ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0;
+            content: '';
+            background-color: rgb(209, 116, 238); 
+            z-index: -1; 
+        }
+
+        .num:hover, .num:focus {
+            color: white;
+        }
+
+        .num:hover::before, .num:focus::before {
+            transition: 0.5s all ease;
+            opacity: 1; 
+        }
+
+        .num:active {
+            transform: scale(0.9); 
+            transition: transform 0.3s ease all; 
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .back-btn, .arrow-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none; 
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px;
+        }
+
+        .back-btn:hover, .arrow-btn:hover {
+            background-color: #45a049;
+        }
+
+        .arrow-btn {
+            font-size: 20px;
+        }
+
+        .left-arrow {
+            margin-right: 10px;
+        }
+
+        .right-arrow {
+            margin-left: 10px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 60%;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .add-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px;
+        }
+
+        .add-btn:hover {
+            background-color: #45a049;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 10px;
+            background-color: rgb(245, 245, 245);
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background-color: #e53935;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div class="button-container">
+            <a href="jsact2.html">
+                <button class="arrow-btn left-arrow">&lt;</button>
+            </a>
+            <a href="javascript.html">
+                <button class="back-btn">BACK TO JAVASCRIPT</button>
+            </a>
+            <a href="jsact4.html">
+                <button class="arrow-btn right-arrow">&gt;</button>
+            </a>
+        </div>
+
+        <h2>JAVASCRIPT ACT 3</h2>
+        <h2>To-Do List</h2>
+        <p>Enter a task and add it to your to-do list. Mark tasks as completed or delete them.</p>
+
+        <input type="text" id="taskInput" placeholder="Enter task...">
+        <button class="add-btn" onclick="addTask()">Add Task</button>
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script>
+        function addTask() {
+            const taskInput = document.getElementById('taskInput');
+            const taskText = taskInput.value.trim();
+            if (taskText === "") {
+                alert("Please enter a task.");
+                return;
+            }
+
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span>${taskText}</span>
+                <button class="delete-btn" onclick="deleteTask(this)">Delete</button>
+                <button class="complete-btn" onclick="toggleComplete(this)">Complete</button>
+            `;
+            
+            document.getElementById('taskList').appendChild(li);
+            taskInput.value = ''; 
+        }
+
+        function deleteTask(button) {
+            const li = button.parentElement;
+            li.remove();
+        }
+
+        function toggleComplete(button) {
+            const li = button.parentElement;
+            const span = li.querySelector('span');
+            span.classList.toggle('completed');
+        }
+    </script>
+
+</body>
+</html>

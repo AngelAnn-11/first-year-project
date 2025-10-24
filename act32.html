@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVITY 32</title>
+    <style>
+        html { 
+            background: url("bgforcss.jpg") no-repeat center fixed; 
+            background-size: cover; 
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Times New Roman';
+        }
+
+        #container {
+            border: 2px solid #0000FF;
+            background-color: white; 
+            padding: 20px;
+            width: 60%; 
+            text-align: center;
+            position: relative;
+            color: rgb(35, 20, 121);
+        }
+
+        h1 {
+            text-align: center;
+            color: rgb(11, 11, 12);
+        }
+
+        h2 {
+            text-align: left;
+            color: rgb(11, 11, 12);
+        }
+
+        h3 {
+            text-align: right;
+            color: rgb(11, 11, 12);
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .back-btn, .arrow-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none; 
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px;
+        }
+
+        .back-btn:hover, .arrow-btn:hover {
+            background-color: #45a049;
+        }
+
+        .arrow-btn {
+            font-size: 20px;
+        }
+
+        .left-arrow {
+            margin-right: 10px;
+        }
+
+        .right-arrow {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div class="button-container">
+            <a href="act31.html">
+                <button class="arrow-btn left-arrow">&lt;</button>
+            </a>
+            <a href="maincsspage.html">
+                <button class="back-btn">BACK TO CSS</button>
+            </a>
+            <a href="act33.html">
+                <button class="arrow-btn right-arrow">&gt;</button>
+            </a>
+        </div>
+
+        <h1>CSS ACTIVITY 32</h1>
+        <h1>Heading 1 (center)</h1>
+        <h2>Heading 2 (left)</h2>
+        <h3>Heading 3 (right)</h3>
+
+        <p>The three headings above are aligned center, left, and right.</p>
+
+    </div>
+
+</body>
+</html>
